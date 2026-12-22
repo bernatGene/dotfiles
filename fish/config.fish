@@ -57,7 +57,11 @@ function opencode --description 'Run opencode with Neovim and tmux notifications
 
     if set -q TMUX
         set opentui_env OPENTUI_NOTIFICATION_PROTOCOL=osc99
+        # Ghostty 1.3 supports OSC 777, but not Kitty's OSC 99.
+        if test "$(tmux display-message -p '#{client_termname}')" = xterm-ghostty
+            set opentui_env OPENTUI_NOTIFICATION_PROTOCOL=osc777
+        end
     end
 
-    env VISUAL=nvim EDITOR=nvim OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS=true $opentui_env command opencode $argv
+    command env VISUAL=nvim EDITOR=nvim $opentui_env opencode $argv
 end

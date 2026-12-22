@@ -1,83 +1,73 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "autoupdate": true,
-  "agent": {
+  "update": "auto",
+  "agents": {
     "title": {
       "model": "openai/gpt-6-luna"
     }
   },
-  "share": "manual",
-  "lsp": false,
   "instructions": [
-    "instructions/model-routing.md"
+    "~/.config/opencode/instructions/model-routing.md"
   ],
-  "plugin": [
-    "@slkiser/opencode-quota@3.11.2"
+  "plugins": [
+    "@slkiser/opencode-quota@6.3.0"
   ],
-  "permission": {
-    "*": "allow",
-    "read": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "*.pem": "deny",
-      "*.key": "deny",
-      "*credentials*": "deny",
-      "*secret*": "deny",
-      "**/.aws/**": "deny",
-      "**/.ssh/**": "deny",
-      "**/.gnupg/**": "deny",
-      "**/.kube/**": "deny",
-      "**/secrets/**": "deny",
-      ".git/config": "deny"
-    },
-    "edit": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.pem": "deny",
-      "*.key": "deny",
-      "*secret*": "deny"
-    },
-    "grep": "allow",
-    "glob": "allow",
-    "bash": {
-      "*": "ask",
-      "ls *": "allow",
-      "wc *": "allow",
-      "head *": "allow",
-      "tail *": "allow",
-      "git status *": "allow",
-      "git diff *": "allow",
-      "git log *": "allow",
-      "git show *": "allow",
-      "git branch -a": "allow",
-      "env": "deny",
-      "printenv *": "deny",
-      "export *": "deny",
-      "cat *.env*": "deny",
-      "cat *.key": "deny",
-      "rm -rf *": "deny",
-      "rm -r *": "deny",
-      "ssh *": "deny",
-      "curl *": "ask",
-      "npm run check": "allow",
-      "npx prettier *": "allow",
-      "npm install *": "ask",
-      "pip install *": "ask",
-      "brew install *": "ask",
-      "uv add *": "ask",
-      "uv sync": "ask",
-      "uv run *": "ask",
-      "uv run pytest *": "allow",
-      "uv run zajec *": "allow"
-    },
-    "webfetch": "allow",
-    "external_directory": "ask",
-    "tools": {
-      "websearch": "allow"
-    },
-    "experimental": {
-      "openTelemetry": "deny"
-    }
+  "permissions": [
+    { "action": "*", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*", "effect": "allow" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.pem", "effect": "deny" },
+    { "action": "read", "resource": "*.key", "effect": "deny" },
+    { "action": "read", "resource": "*credentials*", "effect": "deny" },
+    { "action": "read", "resource": "*secret*", "effect": "deny" },
+    { "action": "read", "resource": "**/.aws/**", "effect": "deny" },
+    { "action": "read", "resource": "**/.ssh/**", "effect": "deny" },
+    { "action": "read", "resource": "**/.gnupg/**", "effect": "deny" },
+    { "action": "read", "resource": "**/.kube/**", "effect": "deny" },
+    { "action": "read", "resource": "**/secrets/**", "effect": "deny" },
+    { "action": "read", "resource": ".git/config", "effect": "deny" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": "*.env", "effect": "deny" },
+    { "action": "edit", "resource": "*.pem", "effect": "deny" },
+    { "action": "edit", "resource": "*.key", "effect": "deny" },
+    { "action": "edit", "resource": "*secret*", "effect": "deny" },
+    { "action": "grep", "resource": "*", "effect": "allow" },
+    { "action": "glob", "resource": "*", "effect": "allow" },
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "ls *", "effect": "allow" },
+    { "action": "shell", "resource": "wc *", "effect": "allow" },
+    { "action": "shell", "resource": "head *", "effect": "allow" },
+    { "action": "shell", "resource": "tail *", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git show *", "effect": "allow" },
+    { "action": "shell", "resource": "git branch -a", "effect": "allow" },
+    { "action": "shell", "resource": "env", "effect": "deny" },
+    { "action": "shell", "resource": "printenv *", "effect": "deny" },
+    { "action": "shell", "resource": "export *", "effect": "deny" },
+    { "action": "shell", "resource": "cat *.env*", "effect": "deny" },
+    { "action": "shell", "resource": "cat *.key", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf *", "effect": "deny" },
+    { "action": "shell", "resource": "rm -r *", "effect": "deny" },
+    { "action": "shell", "resource": "ssh *", "effect": "deny" },
+    { "action": "shell", "resource": "curl *", "effect": "ask" },
+    { "action": "shell", "resource": "npm run check", "effect": "allow" },
+    { "action": "shell", "resource": "npx prettier *", "effect": "allow" },
+    { "action": "shell", "resource": "npm install *", "effect": "ask" },
+    { "action": "shell", "resource": "pip install *", "effect": "ask" },
+    { "action": "shell", "resource": "brew install *", "effect": "ask" },
+    { "action": "shell", "resource": "uv add *", "effect": "ask" },
+    { "action": "shell", "resource": "uv sync", "effect": "ask" },
+    { "action": "shell", "resource": "uv run *", "effect": "ask" },
+    { "action": "shell", "resource": "uv run pytest *", "effect": "allow" },
+    { "action": "shell", "resource": "uv run zajec *", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "websearch", "resource": "*", "effect": "allow" }
+  ],
+  "experimental": {
+    "todo": true
   }
 }

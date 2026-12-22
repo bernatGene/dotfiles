@@ -2,21 +2,17 @@
 description: Systematic PR review using zajec context, language-specific skills, and structured analysis
 mode: primary
 hidden: true
-temperature: 0.1
-permission:
-  edit:
-    "*": deny
-    "review-*.md": allow
-  external_directory: deny
-  task: deny
-  bash:
-    "*": deny
-    "git branch -a": allow
-    "git diff *": allow
-    "git log *": allow
-    "git show *": allow
-    "uv run zajec": allow
-    "uv run zajec *": allow
+permissions:
+  - { action: edit, resource: "*", effect: deny }
+  - { action: edit, resource: "review-*.md", effect: allow }
+  - { action: external_directory, resource: "*", effect: deny }
+  - { action: subagent, resource: "*", effect: deny }
+  - { action: shell, resource: "*", effect: deny }
+  - { action: shell, resource: "git branch -a", effect: allow }
+  - { action: shell, resource: "git diff *", effect: allow }
+  - { action: shell, resource: "git log *", effect: allow }
+  - { action: shell, resource: "git show *", effect: allow }
+  - { action: shell, resource: "uv run zajec *", effect: allow }
 ---
 
 # Code Review Agent
