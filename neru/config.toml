@@ -4,18 +4,18 @@
 
 [hotkeys]
 "Primary+Shift+C" = "__disabled__"
-"Primary+Shift+S" = "__disabled__"
 "Cmd+Shift+K" = ["action move_mouse --window", "scroll"]
 "Cmd+Escape" = ["action move_mouse --window", "recursive_grid --cursor-selection-mode hold"]
 "Cmd+J" = ["action move_mouse --window", "scroll"]
 "Cmd+Shift+J" = "scroll"
+"Cmd+Shift+M" = "vim"
 
 [hints]
 hint_characters = "asdfghjklertyuiocvbnm"
 include_menubar_hints = true
 
 [hints.hotkeys]
-"." = ["idle", "action wait_for_mode_exit", "hints"]
+"." = "action refresh_hints"
 "Space" = "action left_click"
 "Shift+J" = ["idle", "action wait_for_mode_exit", "scroll"]
 "Ctrl+O" = "action feed cmd+["
@@ -44,7 +44,6 @@ keys = "qwertyuiopasdfghjkl;cvbnm"
 
 [recursive_grid.ui]
 font_family = "JetBrainsMonoNLNFP-Bold"
-line_width = 1
 line_color = "#FFFF00FF"
 text_color = "#FFFD3300"
 highlight_color = "#00000000"
@@ -54,7 +53,6 @@ sub_key_preview = true
 sub_key_preview_label_char = ""
 sub_key_preview_font_size = 4
 sub_key_preview_text_color = "#FD3322"
-sub_key_preview_autohide_multiplier = 1.5
 
 [recursive_grid.hotkeys]
 "Shift+S" = ["action move_mouse --selection", "scroll"]
@@ -86,11 +84,10 @@ scroll_step_half = 700
 [scroll.hotkeys]
 "Tab" = "recursive_grid --cursor-selection-mode hold"
 "." = "recursive_grid --cursor-selection-mode hold"
-"m" = "action mouse_down"
-"Shift+M" = "action mouse_up"
+"m" = "action left_mouse_down"
+"Shift+M" = "action left_mouse_up"
 "Ctrl+U" = "action page_up"
 "Ctrl+D" = "action page_down"
-"u" = "action page_up"
 "n" = "action page_down"
 "Ctrl+O" = "action feed cmd+["
 "Ctrl+I" = "action feed cmd+]"
