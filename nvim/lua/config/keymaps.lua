@@ -5,7 +5,7 @@
 local map = vim.keymap.set
 
 map("n", "<leader>gg", function()
-  vim.cmd("Flog -date=short -all")
+  vim.cmd("Flog -date=short -all -auto-update")
 end, { desc = "Git graph (flog)" })
 
 map("v", "<leader>y", '"+y', { desc = "Copy to system clipboard" })
